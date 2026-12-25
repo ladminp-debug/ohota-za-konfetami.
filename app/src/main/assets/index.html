@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172f2a">
+<title>Охота за сладостями — волшебный квест</title>
+<style>
+:root{--forest:#172f2a;--green:#285344;--mint:#dcefe4;--cream:#fff8e9;--gold:#f5c66b;--ink:#26352e;--muted:#718078;--red:#a43c35}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#e4f0df 0,#f9f4e8 48%,#edf3e9 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+main{width:min(100% - 26px,570px);margin:auto;padding:16px 0 30px}
+header{text-align:center;padding:12px 6px 18px}.brand{font-size:42px;filter:drop-shadow(0 5px 8px #a68b4c33)}h1{font-family:Georgia,serif;color:var(--forest);font-size:clamp(27px,7vw,38px);line-height:1.04;margin:6px 0}.sub{color:var(--muted);font-size:14px;margin:8px 0}
+.card{background:#fff;border:1px solid #e6e9dd;border-radius:24px;padding:18px;box-shadow:0 12px 34px #1d38200d}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.step{font-weight:800;color:var(--forest)}.pill{font-size:12px;font-weight:750;color:var(--green);background:var(--mint);border-radius:99px;padding:7px 10px}
+.progress{height:8px;border-radius:20px;background:#e9eee7;overflow:hidden;margin:13px 0 17px}.bar{height:100%;width:0;background:linear-gradient(90deg,#3d7257,#e5b957);border-radius:20px;transition:width .4s}
+.scene{position:relative;overflow:hidden;border-radius:20px;min-height:230px;background:radial-gradient(circle at 50% 38%,#526f5a,#203b35 64%,#142722);display:flex;align-items:center;justify-content:center;color:#fff;margin:0 0 17px;isolation:isolate}
+.scene:before,.scene:after{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 10deg,#fff2 10.5deg 11deg,transparent 11.5deg 20deg);animation:rotate 45s linear infinite;z-index:-1}
+.scene:after{inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 30%,#071b1780 100%);animation:none}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.wizard{font-size:88px;line-height:1;filter:drop-shadow(0 8px 10px #0008);animation:float 2.6s ease-in-out infinite;z-index:1}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.orb{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a7;box-shadow:0 0 14px 5px #f6d47b88;animation:twinkle 2s infinite alternate}
+.o1{top:17%;left:18%}.o2{top:26%;right:18%;animation-delay:.7s}.o3{bottom:22%;left:27%;animation-delay:1.1s}.o4{bottom:18%;right:25%;animation-delay:.4s}
+@keyframes twinkle{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.scene-caption{position:absolute;bottom:13px;left:12px;right:12px;text-align:center;font-family:Georgia,serif;font-size:16px;color:#fff3d0;text-shadow:0 2px 5px #000}
+h2{font-family:Georgia,serif;color:var(--forest);font-size:25px;margin:6px 0 8px}.clue{font-size:17px;line-height:1.5;margin:0 0 14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{border:0;border-radius:14px;padding:13px 10px;font-weight:750;font-size:14px;cursor:pointer;background:#eaf2eb;color:var(--forest)}.action.primary{background:var(--green);color:white}.action:active,button:active{transform:scale(.99)}
+.note{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.4}
+.voice-settings{margin:14px 0 18px;padding:15px;background:#f4f7f1;border:1px solid #e1e9df;border-radius:16px;color:var(--ink)}.voice-settings summary{font-weight:800;color:var(--forest);cursor:pointer}.voice-settings label{margin:13px 0 6px;font-size:14px}.voice-settings select{width:100%;padding:11px;border:1px solid #ccd9ce;border-radius:10px;background:#fff;color:var(--ink);font:inherit}.voice-settings input[type=range]{width:100%;accent-color:var(--green)}.voice-settings .smallrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}.voice-settings .action{margin-top:10px;width:100%}
+label{display:block;font-weight:750;margin:18px 0 8px}input{width:100%;font-size:20px;padding:14px;border:2px solid #dce5dc;border-radius:14px;outline:none;text-transform:uppercase;color:var(--ink)}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #28534418}
+button.submit{width:100%;border:0;border-radius:14px;padding:15px;background:var(--forest);color:#fff;font-size:17px;font-weight:800;margin-top:11px;cursor:pointer}
+.feedback{min-height:24px;font-size:14px;font-weight:700;margin:10px 2px 0}.error{color:var(--red)}.success{color:#26744a}
+.hidden{display:none!important}.finish{text-align:center;padding:24px 12px}.finish .big{font-size:76px}.finish h2{font-size:30px}.reset{width:100%;margin-top:12px;border:1px solid #dbe5dc;background:#fff;color:var(--muted);border-radius:13px;padding:11px;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">✨🧙‍♂️🍬</div><h1>Охота за сладостями</h1><p class="sub">Волшебник приготовил для тебя пять секретных испытаний!</p></header>
+<section class="card" id="game">
+ <div class="row"><span class="step" id="step">Этап 1 из 5</span><span class="pill">Волшебное приключение</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="scene" id="scene" aria-label="Анимированное видеопослание волшебника">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+  <div class="wizard" id="wizard">🧙‍♂️</div>
+  <div class="scene-caption" id="sceneCaption">Послание от Великого Волшебника</div>
+ </div>
+ <div class="actions">
+  <button class="action primary" id="playVoice">🔊 Слушать загадку</button>
+  <button class="action" id="replayScene">✨ Повторить сцену</button>
+ </div>
+ <p class="note" id="voiceNote">Нажми «Слушать загадку», чтобы волшебник произнёс задание вслух. Голос зависит от доступных голосов Android.</p>
+ <details class="voice-settings" id="voiceSettings">
+  <summary>⚙️ Настройки голоса Волшебника</summary>
+  <label for="voiceGender">Фильтр голоса</label>
+  <select id="voiceGender"><option value="all">Все доступные голоса</option><option value="male">Предположительно мужские</option><option value="female">Предположительно женские</option></select>
+  <label for="voiceSelect">Доступный русский голос</label>
+  <select id="voiceSelect"><option value="">Загрузка голосов…</option></select>
+  <div class="smallrow"><label for="voiceRate">Скорость речи</label><strong id="rateValue">0.85×</strong></div>
+  <input id="voiceRate" type="range" min="0.65" max="1.25" step="0.05" value="0.85">
+  <button type="button" class="action primary" id="previewVoice">▶ Прослушать образец</button>
+  <p class="note" id="voiceSettingsNote">Список зависит от голосовых движков, установленных на Android. Определение пола по названию голоса приблизительное.</p>
+ </details>
+ <h2 id="title">Первая загадка</h2>
+ <p class="clue" id="clue"></p>
+ <form id="answerForm">
+  <label for="password">Секретное слово из тайника</label>
+  <input id="password" type="text" placeholder="Введи пароль" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <button class="submit" type="submit">Проверить пароль</button>
+ </form>
+ <p class="feedback" id="feedback" aria-live="polite"></p>
+</section>
+<section class="card finish hidden" id="finished">
+ <div class="big">🏆🎁🍫</div><h2>Ты нашёл все сладости!</h2>
+ <p>Великий Волшебник гордится тобой! Все пять испытаний пройдены. Клад найден!</p>
+ <button class="submit" id="restart">Пройти квест заново</button>
+</section>
+<button class="reset" id="reset">Сбросить прогресс</button>
+<footer>Прогресс сохраняется на этом устройстве · Лучше открыть в Chrome на Android</footer>
+</main>
+<script>
+const stages=[
+ {title:"Первая загадка",clue:"Я стою у двери и храню обувь. После прогулки сюда возвращаются ботинки. Где искать первую записку?",pass:"БОТИНОК",say:"Привет, юный искатель приключений! Я Великий Волшебник. Первое испытание совсем рядом. Я стою у двери и храню обувь. После прогулки сюда возвращаются ботинки. Где искать первую записку?",caption:"Первое испытание: найди место у входной двери.",after:"Молодец! Ты нашёл первую сладость. Следующая подсказка спрятана там, где продукты живут в холоде."},
+ {title:"Вторая загадка",clue:"Я большой и холодный, храню молоко, сыр и вкусности. Загляни туда, где живёт холод.",pass:"МОРОЗ",say:"Вот и вторая загадка! Я большой и холодный, храню молоко, сыр и вкусности. Загляни туда, где живёт холод.",caption:"Второе испытание: отыщи царство холода.",after:"Блестяще! Теперь ищи место, где ночью отдыхают и видят сны."},
+ {title:"Третья загадка",clue:"На мне лежат головой, когда ложатся спать. Загляни туда, где начинается сладкий сон.",pass:"СОН",say:"Ты уже далеко продвинулся! Слушай третью загадку. На мне лежат головой, когда ложатся спать. Загляни туда, где начинается сладкий сон.",caption:"Третье испытание: загляни туда, где снятся сны.",after:"Ты настоящий мастер загадок! Следующая записка ждёт там, где одежда становится чистой."},
+ {title:"Четвёртая загадка",clue:"Я помогаю стирать одежду. Внутри крутится барабан, а вокруг бывает много пены.",pass:"ПЕНА",say:"Осталось совсем немного! Четвёртая загадка. Я помогаю стирать одежду. Внутри крутится барабан, а вокруг бывает много пены.",caption:"Четвёртое испытание: найди место, где стирают одежду.",after:"Великолепно! Остался последний этап. Ищи подсказку среди историй и сказок."},
+ {title:"Последняя загадка",clue:"У меня есть страницы, обложка и истории. Я живу на полке и люблю, когда меня читают.",pass:"КНИГА",say:"Финальное испытание! У меня есть страницы, обложка и истории. Я живу на полке и люблю, когда меня читают. Найди последнюю записку!",caption:"Финальное испытание: найди хранилище историй.",after:"Невероятно! Ты прошёл все испытания и нашёл волшебный клад! Поздравляю!"}
+];
+let current=0, speaking=false;
+const $=id=>document.getElementById(id);
+const SETTINGS_KEY="candyQuestVoiceSettings";
+let voicePrefs={gender:"all",voiceURI:"",rate:0.85};
+try{voicePrefs={...voicePrefs,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")}}catch(e){}
+let availableVoices=[];
+function norm(s){return s.trim().toLocaleUpperCase("ru-RU").replaceAll("Ё","Е").replace(/\s+/g,"")}
+function saveVoicePrefs(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(voicePrefs))}
+function guessGender(v){const n=(v.name+" "+v.voiceURI).toLowerCase();if(/female|woman|жен|alena|milena|victoria|katya|irina|svetlana/.test(n))return "female";if(/male|man|муж|dmitri|dmitry|yuri|alexander|pavel/.test(n))return "male";return "unknown"}
+function filteredVoices(){const ru=availableVoices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ru"));if(voicePrefs.gender==="all")return ru;const exact=ru.filter(v=>guessGender(v)===voicePrefs.gender);return exact.length?exact:ru}
+function refreshVoiceList(){
+ const select=$("voiceSelect");if(!select)return;
+ let list=[];
+ if(window.AndroidTTS && AndroidTTS.getVoicesJson){
+   try { list=JSON.parse(AndroidTTS.getVoicesJson()).map(v=>({name:v.name,lang:v.lang,voiceURI:v.name,default:!!v.default,gender:v.gender||"unknown"})); } catch(e) { list=[]; }
+ } else {
+   availableVoices=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+   list=filteredVoices().map(v=>({name:v.name,lang:v.lang,voiceURI:v.voiceURI,default:v.default,gender:guessGender(v)}));
+ }
+ if(voicePrefs.gender!=="all"){
+   const matched=list.filter(v=>v.gender===voicePrefs.gender);
+   if(matched.length) list=matched;
+ }
+ select.innerHTML="";
+ if(!list.length){const o=document.createElement("option");o.value="";o.textContent="Русские голоса не найдены";select.appendChild(o);$("voiceSettingsNote").textContent="Русские голоса Google не найдены. Установи русский голос в приложении «Службы речи Google».";return}
+ list.forEach(v=>{const o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name+" — "+v.lang;select.appendChild(o)});
+ let chosen=list.find(v=>v.voiceURI===voicePrefs.voiceURI)||list.find(v=>v.default)||list[0];select.value=chosen.voiceURI;voicePrefs.voiceURI=chosen.voiceURI;saveVoicePrefs();
+ if(window.AndroidTTS && AndroidTTS.getEngineStatus){$("voiceSettingsNote").textContent=AndroidTTS.getEngineStatus();}
+}
+function stopVoice(){if(window.AndroidTTS && AndroidTTS.stop){AndroidTTS.stop()}else if("speechSynthesis"in window){speechSynthesis.cancel()}speaking=false;if($("playVoice"))$("playVoice").textContent="🔊 Слушать загадку"}
+function speak(text){
+ stopVoice();
+ if(window.AndroidTTS && AndroidTTS.speak){
+   const ok=AndroidTTS.speak(text,voicePrefs.voiceURI||"",Number(voicePrefs.rate)||0.85);
+   if(ok){speaking=true;$("playVoice").textContent="⏸️ Идёт озвучка";$("voiceNote").textContent="Озвучивание через Google Speech Services (Android).";setTimeout(()=>{speaking=false;$("playVoice").textContent="🔊 Слушать загадку"},Math.max(2500,text.length*75));}
+   else {$("voiceNote").textContent="Google Speech Services не готов. Проверь, что движок Google установлен и выбран на Android.";}
+   return;
+ }
+ if(!("speechSynthesis"in window)){ $("voiceNote").textContent="Системное озвучивание недоступно в этом браузере. Открой Android-приложение.";return}
+ const utter=new SpeechSynthesisUtterance(text);utter.lang="ru-RU";utter.rate=Number(voicePrefs.rate)||0.85;utter.pitch=0.9;
+ const voices=speechSynthesis.getVoices();const selected=voices.find(v=>v.voiceURI===voicePrefs.voiceURI);const ru=selected||(voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ru")));if(ru)utter.voice=ru;
+ utter.onstart=()=>{speaking=true;$("playVoice").textContent="⏸️ Идёт озвучка"};utter.onend=()=>{speaking=false;$("playVoice").textContent="🔊 Слушать загадку"};
+ utter.onerror=()=>{speaking=false;$("playVoice").textContent="🔊 Слушать загадку";$("voiceNote").textContent="Не удалось включить голос. Проверь громкость устройства и попробуй ещё раз."};speechSynthesis.speak(utter);
+}
+function render(){
+ stopVoice();$("game").classList.remove("hidden");$("finished").classList.add("hidden");
+ const s=stages[current];$("step").textContent=`Этап ${current+1} из ${stages.length}`;$("bar").style.width=`${current/stages.length*100}%`;
+ $("title").textContent=s.title;$("clue").textContent=s.clue;$("sceneCaption").textContent=s.caption;
+ $("feedback").textContent="";$("feedback").className="feedback";$("password").value="";
+ $("voiceNote").textContent="Нажми «Слушать загадку», чтобы волшебник произнёс задание вслух. Голос зависит от доступных голосов Android.";
+ $("wizard").textContent=["🧙‍♂️","🧙‍♂️","🧙‍♂️","🧙‍♂️","🧙‍♂️"][current];
+}
+$("playVoice").addEventListener("click",()=>{if(speaking){stopVoice()}else{speak(stages[current].say)}});
+$("replayScene").addEventListener("click",()=>{const scene=$("scene");scene.animate([{filter:"brightness(1)"},{filter:"brightness(1.65)"},{filter:"brightness(1)"}],{duration:900});speak(stages[current].say)});
+$("answerForm").addEventListener("submit",e=>{
+ e.preventDefault();const entered=norm($("password").value),s=stages[current];
+ if(!entered){$("feedback").textContent="Сначала введи секретное слово."; $("feedback").className="feedback error";return}
+ if(entered!==norm(s.pass)){$("feedback").textContent="Пока не подходит. Проверь записку и попробуй ещё раз!";$("feedback").className="feedback error";$("password").select();return}
+ stopVoice();$("feedback").textContent="Верно! ✨ "+s.after;$("feedback").className="feedback success";
+ if(current===stages.length-1){localStorage.setItem("candyQuestComplete","yes");setTimeout(()=>{$("game").classList.add("hidden");$("finished").classList.remove("hidden");$("bar").style.width="100%";speak("Поздравляю, юный искатель! Ты нашёл все сладости!");},1400);return}
+ current++;localStorage.setItem("candyQuestStep",String(current));setTimeout(render,2200);
+});
+function reset(){if(confirm("Начать квест сначала? Прогресс будет сброшен.")){stopVoice();current=0;localStorage.removeItem("candyQuestStep");localStorage.removeItem("candyQuestComplete");render()}}
+$("reset").addEventListener("click",reset);$("restart").addEventListener("click",reset);
+$("voiceGender").value=voicePrefs.gender;$("voiceRate").value=voicePrefs.rate;$("rateValue").textContent=Number(voicePrefs.rate).toFixed(2)+"×";
+$("voiceGender").addEventListener("change",e=>{voicePrefs.gender=e.target.value;refreshVoiceList();saveVoicePrefs()});
+$("voiceSelect").addEventListener("change",e=>{voicePrefs.voiceURI=e.target.value;saveVoicePrefs()});
+$("voiceRate").addEventListener("input",e=>{voicePrefs.rate=Number(e.target.value);$("rateValue").textContent=voicePrefs.rate.toFixed(2)+"×";saveVoicePrefs()});
+$("previewVoice").addEventListener("click",()=>speak("Здравствуй, юный искатель приключений! Я Великий Волшебник. Слушай внимательно: впереди тебя ждут загадки, тайники и сладкие сокровища!"));
+if(window.AndroidTTS && AndroidTTS.getVoicesJson){refreshVoiceList()}else if("speechSynthesis"in window){speechSynthesis.getVoices();refreshVoiceList();speechSynthesis.onvoiceschanged=refreshVoiceList}else{$("voiceSettingsNote").textContent="Системное озвучивание недоступно."}
+if(localStorage.getItem("candyQuestComplete")==="yes"){$("game").classList.add("hidden");$("finished").classList.remove("hidden");$("bar").style.width="100%";current=stages.length}
+else{current=Math.max(0,Math.min(Number(localStorage.getItem("candyQuestStep")||0),stages.length-1));render()}
+</script>
+</body></html>
