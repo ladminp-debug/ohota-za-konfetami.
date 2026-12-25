@@ -21,7 +21,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this, "com.google.android.tts")
+        tts = TextToSpeech(this, this)
 
         webView = WebView(this)
         setContentView(webView)
